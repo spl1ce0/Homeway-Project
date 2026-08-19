@@ -1,10 +1,9 @@
 # Home Away from Home (HomeWay)
 
 [![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-[![Maven](https://img.shields.io/badge/Maven-3.8%2B-C71A36?style=for-the-badge&logo=apache-maven&logoColor=white)](https://maven.apache.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-A student accommodation, lifestyle, and service discovery management system built in Java. Developed as part of the **Algorithms and Data Structures (AED)** curriculum, this project implements a complete domain system on top of custom, hand-crafted generic data structures (without relying on `java.util` collections).
+A student accommodation, lifestyle, and service discovery management system built in Java. Developed as part of the **Algorithms and Data Structures (AED)** university curriculum, this project implements a complete domain system on top of custom, hand-crafted generic data structures (without relying on `java.util` collections).
 
 ---
 
@@ -15,11 +14,9 @@ A student accommodation, lifestyle, and service discovery management system buil
 - [CLI Commands](#-cli-commands)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Building with Maven](#building-with-maven)
-  - [Running the Application](#running-the-application)
-  - [Running Tests](#running-tests)
-- [Authors & License](#-authors--license)
+  - [Running in IntelliJ IDEA](#running-in-intellij-idea)
+  - [Running from the Terminal](#running-from-the-terminal)
+- [License](#-license)
 
 ---
 
@@ -98,12 +95,12 @@ The application provides an interactive command line interface:
 ## 📂 Project Structure
 
 ```
-├── pom.xml                   # Maven project configuration
 ├── README.md                 # Project documentation
+├── LICENSE                   # MIT License
 ├── .gitignore                # Git ignore rules
 ├── src/
-│   ├── Main.java             # CLI entry point and command loop
-│   ├── Tests.java            # JUnit 4 integration test suite runner
+│   ├── Main.java             # Interactive CLI application
+│   ├── Tests.java            # JUnit integration test runner
 │   ├── dataStructures/       # Custom generic data structures package
 │   │   ├── AVLSortedMap.java
 │   │   ├── RBSortedMap.java
@@ -119,7 +116,7 @@ The application provides an interactive command line interface:
 │       ├── AbstractService.java
 │       ├── exceptions/
 │       └── ...
-└── tests_TP_all/             # Input/Output integration test fixtures
+└── tests_TP_all/             # Input/Output test fixtures (18 test cases)
     ├── input1 ... input18
     └── output1 ... output18
 ```
@@ -128,32 +125,19 @@ The application provides an interactive command line interface:
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- **Java Development Kit (JDK)**: 17 or higher
-- **Apache Maven**: 3.8+ (optional, for CLI build) or any standard IDE (IntelliJ IDEA, Eclipse, VS Code)
+### Running in IntelliJ IDEA
+1. Open this folder in **IntelliJ IDEA**.
+2. Make sure your Project SDK is set to Java 17 or higher (**File** $\rightarrow$ **Project Structure** $\rightarrow$ **Project** $\rightarrow$ **SDK**).
+3. To run the CLI: Open [`src/Main.java`](src/Main.java) and click the green **Run** ▶️ button.
+4. To run tests: Open [`src/Tests.java`](src/Tests.java) and click the green **Run** ▶️ button.
 
-### Building with Maven
+### Running from the Terminal
 ```bash
-# Compile project
-mvn clean compile
+# Compile
+javac -d out/production/projeto2fase $(find src -name "*.java")
 
-# Package into executable JAR
-mvn package
-```
-
-### Running the Application
-```bash
-# Run directly from compiled classes
-java -cp target/classes Main
-
-# Or run the packaged JAR
-java -jar target/home-away-from-home-1.0.0.jar
-```
-
-### Running Tests
-The repository includes 18 full integration test cases matching expected input/output behaviors:
-```bash
-mvn test
+# Run
+java -cp out/production/projeto2fase Main
 ```
 
 ---
