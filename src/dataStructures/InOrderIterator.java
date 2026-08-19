@@ -1,0 +1,91 @@
+package dataStructures;
+
+import dataStructures.exceptions.NoSuchElementException;
+
+/**
+ * In-order Binary Tree iterator
+ * @author AED  Team
+ * @version 1.0
+ * @param <E> Generic Element
+ */
+public class InOrderIterator<E> implements Iterator<E> {
+
+    /**
+     * Node with the current element
+     */
+    private BTNode<E> next;
+
+    /**
+     * Root Node
+     */
+    private BTNode<E> root;
+
+    /**
+     * Time Complexity: Best case -> O(1) and Worst Case -> O(N)
+     * @param root
+     */
+    public InOrderIterator(BTNode<E> root) {
+        this.root=root;
+        rewind();
+    }
+
+    /**
+     * Time Complexity: Best case -> O(N) and Worst Case -> O(1)
+     * Returns true if next would return an element
+     * rather than throwing an exception.
+     *
+     * @return true iff the iteration has more elements
+     */
+    @Override
+    public boolean hasNext() {
+        return next!=null;
+    }
+
+    /**
+     * Time Complexity: Best case -> O(1) and Worst Case -> O(N)
+     * Returns the next element in the iteration.
+     *
+     * @return the next element in the iteration
+     * @throws NoSuchElementException - if call is made without verifying pre-condition
+     */
+    @Override
+    public E next() {
+        if (!hasNext())
+            throw new NoSuchElementException();
+        E elem=next.getElement();
+        advance();
+        return elem;
+    }
+
+    /**
+     * Time Complexity: Best case -> O(1) and Worst Case -> O(N)
+     */
+    private void advance() {
+        //TODO: Left as an exercise.
+        if(next.getRightChild()!=null){
+            BTNode<E> rightChild = (BTNode<E>) (next.getRightChild());
+            next = rightChild.furtherLeftElement();
+        } else {
+            BTNode<E> current = next;
+            BTNode<E> parent = (BTNode<E>) (next.getParent());
+            while(parent!= null && parent.getRightChild() == current){
+                current = parent;
+                parent = (BTNode<E>) (parent.getParent());
+            }
+            next = parent;
+        }
+    }
+
+
+    /**
+     * Time Complexity: Best case -> O(1) and Worst Case -> O(N)
+     * Restarts the iteration.
+     * After rewind, if the iteration is not empty, next will return the first element.
+     */
+    public void rewind() {
+        if (root==null)
+            next=null;
+        else
+            next=root.furtherLeftElement();
+    }
+}
