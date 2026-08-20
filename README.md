@@ -1,4 +1,4 @@
-# Home Away from Home (HomeWay)
+# Homeaway From Home! (HomeWay)
 
 [![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
@@ -22,7 +22,7 @@ A student accommodation, lifestyle, and service discovery management system buil
 
 ## 📖 Overview
 
-**Home Away from Home** simulates an ecosystem for university students living abroad or away from home:
+**Homeaway From Home** simulates an ecosystem for university students living abroad or away from home:
 - **Geographic Bounding**: Define, load, and save geographic areas with coordinate validation.
 - **Services Management**: Register and manage three types of services:
   - 🏠 **Lodging**: Accommodations with capacity constraints and pricing.
